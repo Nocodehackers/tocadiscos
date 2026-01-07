@@ -1,0 +1,175 @@
+.vinyl-disc-container {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Vinyl Record Styles */
+.vinyl-record {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent-primary);
+  border-radius: var(--radius-full);
+  border: var(--border-width) solid var(--border-color);
+  overflow: hidden;
+}
+
+.vinyl-record.playing {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-grooves {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.08) 3px,
+    rgba(255, 255, 255, 0.08) 4px
+  );
+}
+
+.vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 35%;
+  height: 35%;
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-full);
+  border: var(--border-width) solid var(--border-color);
+}
+
+/* Album Artwork Styles */
+.album-artwork {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  margin-top: -70px;
+  margin-left: -70px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  z-index: 2;
+}
+
+.album-artwork.playing {
+  animation: spin 4s linear infinite;
+}
+
+.artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+/* Tonearm Styles */
+.tonearm {
+  position: absolute;
+  top: 25%;
+  right: 30%;
+  width: 200px;
+  height: 3px;
+  transform-origin: right center;
+  transition: transform var(--transition-tonearm);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tonearm.off-record {
+  transform: rotate(0deg);
+}
+
+.tonearm.on-record {
+  transform: rotate(-25deg);
+}
+
+.tonearm-arm {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent-primary);
+  border: var(--border-width) solid var(--border-color);
+}
+
+.tonearm-base {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+.tonearm-head {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-accent-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vinyl-disc-container {
+    width: 350px;
+    height: 350px;
+  }
+
+  .album-artwork {
+    width: 110px;
+    height: 110px;
+    margin-top: -55px;
+    margin-left: -55px;
+  }
+
+  .tonearm {
+    width: 150px;
+    right: 25%;
+  }
+}
+
+@media (max-width: 400px) {
+  .vinyl-disc-container {
+    width: 280px;
+    height: 280px;
+  }
+
+  .album-artwork {
+    width: 90px;
+    height: 90px;
+    margin-top: -45px;
+    margin-left: -45px;
+  }
+
+  .tonearm {
+    display: none;
+  }
+}

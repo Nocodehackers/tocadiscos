@@ -1,0 +1,120 @@
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 600px;
+}
+
+.track-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.track-artist {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.track-album {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin: 0;
+  letter-spacing: 0;
+}
+
+/* Progress Bar Styles */
+.progress-bar-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+  width: 100%;
+  padding-top: var(--spacing-lg);
+  border-top: var(--border-width) solid var(--border-color-light);
+}
+
+.time-current,
+.time-total {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 45px;
+}
+
+.time-current {
+  color: var(--color-text-primary);
+}
+
+.time-total {
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 2px;
+  background-color: var(--color-bg-tertiary);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+  border: var(--border-width) solid var(--border-color-light);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-accent-primary);
+  position: relative;
+  transition: width 0.1s linear;
+}
+
+.progress-bar-thumb {
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 12px;
+  background-color: var(--color-accent-primary);
+  border: var(--border-width) solid var(--border-color);
+}
+
+.progress-bar:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .track-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .track-artist {
+    font-size: var(--font-size-base);
+  }
+
+  .track-album {
+    font-size: var(--font-size-xs);
+  }
+
+  .time-current,
+  .time-total {
+    font-size: var(--font-size-xs);
+    min-width: 40px;
+  }
+
+  .progress-bar-container {
+    margin-top: var(--spacing-xl);
+    gap: var(--spacing-md);
+  }
+}
